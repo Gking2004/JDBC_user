@@ -8,7 +8,7 @@
 	},
 	"item": [
 		{
-			"name": "Get all students - No JWT",
+			"name": "Get all users - No JWT",
 			"request": {
 				"auth": {
 					"type": "noauth"
@@ -16,21 +16,21 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:7001/students",
+					"raw": "http://localhost:7001/users",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "7001",
 					"path": [
-						"students"
+						"users"
 					]
 				}
 			},
 			"response": []
 		},
 		{
-			"name": "Get all students - JWT",
+			"name": "Get all users - JWT",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
 			},
@@ -51,8 +51,8 @@
 					"mode": "urlencoded",
 					"urlencoded": [
 						{
-							"key": "username",
-							"value": "username",
+							"key": "email",
+							"value": "email",
 							"type": "text",
 							"disabled": true
 						},
@@ -65,14 +65,14 @@
 					]
 				},
 				"url": {
-					"raw": "http://localhost:7001/students/authenticated",
+					"raw": "http://localhost:7001/users/authenticated",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "7001",
 					"path": [
-						"students",
+						"users",
 						"authenticated"
 					]
 				}
@@ -88,8 +88,8 @@
 					"mode": "urlencoded",
 					"urlencoded": [
 						{
-							"key": "username",
-							"value": "username",
+							"key": "email",
+							"value": "email",
 							"type": "text"
 						},
 						{
