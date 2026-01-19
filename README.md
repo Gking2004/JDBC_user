@@ -1,19 +1,14 @@
-Certo 👍
-Qui sotto trovi **il README pronto da copiare e incollare così com’è** dentro il file `README.md`.
-
----
-
-````md
 # README – Progetto MVC con Autenticazione JWT e CRUD User
 
 ## Descrizione
-Questo progetto Java utilizza **Javalin** per costruire un'applicazione **RESTful** con **autenticazione JWT**, strutturata secondo il **pattern MVC**.
 
-L’applicazione fornisce:
+Questo progetto Java utilizza **Javalin** per costruire un'applicazione **RESTful** con **autenticazione JWT**, strutturata secondo il **pattern MVC**. L'applicazione fornisce:
+
 - autenticazione tramite JWT
 - una **CRUD completa sugli utenti (User)**
 
 ### Struttura del progetto
+
 - **Model:** definizione del modello `User`
 - **Service:** logica applicativa (`UserService`, `AuthService`)
 - **Controller:** gestione delle rotte (`UserController`, `AuthController`)
@@ -24,11 +19,13 @@ L’applicazione fornisce:
 ## Funzionalità Principali
 
 ### 🔐 Autenticazione JWT
+
 - Login con credenziali
 - Generazione del token JWT
 - Protezione delle rotte tramite middleware
 
 ### 👤 Gestione Utenti (CRUD)
+
 - Creazione utente
 - Lettura utenti (singolo / lista)
 - Aggiornamento utente
@@ -42,16 +39,18 @@ L’applicazione fornisce:
 ## 1️⃣ Autenticazione
 
 ### **POST /login**
-- **Descrizione:** Autentica l’utente e restituisce un token JWT.
+
+- **Descrizione:** Autentica l'utente e restituisce un token JWT.
 - **Body:** `application/json`
+
 ```json
 {
   "email": "user@example.com",
   "password": "password"
 }
-````
+```
 
-* **Risposta:**
+- **Risposta:**
 
 ```json
 {
@@ -65,8 +64,8 @@ L’applicazione fornisce:
 
 ### 🔹 **POST /users**
 
-* **Descrizione:** Crea un nuovo utente.
-* **Body:** `application/json`
+- **Descrizione:** Crea un nuovo utente.
+- **Body:** `application/json`
 
 ```json
 {
@@ -79,20 +78,26 @@ L’applicazione fornisce:
 
 ### 🔹 **GET /users**
 
-* **Descrizione:** Restituisce la lista di tutti gli utenti.
-* **Accesso:** Protetto (JWT)
-* **Header:**
+- **Descrizione:** Restituisce la lista di tutti gli utenti.
+- **Accesso:** Protetto (JWT)
+- **Header:**
 
 ```
-Authorization: Bearer <jwt_token>
+Authorization: Bearer <token>
 ```
 
-* **Risposta:**
+- **Risposta:**
 
 ```json
 [
-  { "id": 1, "email": "user1@example.com" },
-  { "id": 2, "email": "user2@example.com" }
+  {
+    "id": 1,
+    "email": "user1@example.com"
+  },
+  {
+    "id": 2,
+    "email": "user2@example.com"
+  }
 ]
 ```
 
@@ -100,16 +105,16 @@ Authorization: Bearer <jwt_token>
 
 ### 🔹 **GET /users/{id}**
 
-* **Descrizione:** Restituisce un singolo utente per ID.
-* **Accesso:** Protetto (JWT)
+- **Descrizione:** Restituisce un singolo utente per ID.
+- **Accesso:** Protetto (JWT)
 
 ---
 
 ### 🔹 **PUT /users/{id}**
 
-* **Descrizione:** Aggiorna i dati di un utente.
-* **Accesso:** Protetto (JWT)
-* **Body:** `application/json`
+- **Descrizione:** Aggiorna i dati di un utente.
+- **Accesso:** Protetto (JWT)
+- **Body:** `application/json`
 
 ```json
 {
@@ -122,8 +127,8 @@ Authorization: Bearer <jwt_token>
 
 ### 🔹 **DELETE /users/{id}**
 
-* **Descrizione:** Elimina un utente.
-* **Accesso:** Protetto (JWT)
+- **Descrizione:** Elimina un utente.
+- **Accesso:** Protetto (JWT)
 
 ---
 
@@ -131,14 +136,14 @@ Authorization: Bearer <jwt_token>
 
 Le rotte protette utilizzano il middleware `JwtAuthMiddleware`, che:
 
-* legge il token dall’header `Authorization`
-* valida il JWT
-* inserisce i dati dell’utente autenticato nel `Context`
+- legge il token dall'header `Authorization`
+- valida il JWT
+- inserisce i dati dell'utente autenticato nel `Context`
 
 Esempio header:
 
 ```
-Authorization: Bearer <jwt_token>
+Authorization: Bearer <token>
 ```
 
 ---
@@ -153,31 +158,27 @@ Attualmente la chiave è hardcoded:
 private static final String SECRET = "chiave_molto_segreta_che_non_andrebbe_committata";
 ```
 
-👉 **Consigliato:** usare variabili d’ambiente o file di configurazione.
+👉 **Consigliato:** usare variabili d'ambiente o file di configurazione.
 
 ---
 
 ## Come Estendere il Progetto
 
 1. **Aggiungere nuovi modelli**
-
-   * Crea una nuova classe model
-   * Implementa il relativo service
-   * Aggiungi un controller dedicato
+   - Crea una nuova classe model
+   - Implementa il relativo service
+   - Aggiungi un controller dedicato
 
 2. **Aggiungere nuove rotte**
-
-   * Registra le rotte nel metodo `registerRoutes`
-   * Proteggi le rotte tramite middleware JWT
+   - Registra le rotte nel metodo `registerRoutes`
+   - Proteggi le rotte tramite middleware JWT
 
 ---
 
 ## Tecnologie Utilizzate
 
-* Java
-* Javalin
-* JWT
-* REST API
-* Pattern MVC
-
-```
+- Java
+- Javalin
+- JWT
+- REST API
+- Pattern MVC
